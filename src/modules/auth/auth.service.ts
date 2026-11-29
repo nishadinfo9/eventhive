@@ -1,12 +1,10 @@
 import bcrypt from "bcrypt";
-import jwt, { type JwtPayload } from "jsonwebtoken";
-import type { StringValue } from "ms";
 import type { Auth } from "./auth.type";
-import config from "../../config/env";
 import { AppError } from "../../utils/appError";
 import { formatValidationError } from "../../utils/validationError";
 import { authRepository } from "./auth.repository";
 import { loginSchema, registerSchema } from "./auth.validation";
+import { generateToken } from "../../utils/token";
 
 const createUser = async (payload: Auth) => {
   const result = registerSchema.safeParse(payload);
@@ -77,12 +75,3 @@ const login = async (payload: Omit<Auth, "name">) => {
 
 export const authService = { createUser, login };
 
-const generateToken = (payload: JwtPayload) => {
-  return jwt.sign(payload, config.jwt_secret, {
-    expiresIn: config.jwt_expires_in as StringValue,
-  });
-};
-
-const verifyToken = (token: string) => {
-  return jwt.verify(token, config.jwt_secret);
-};
