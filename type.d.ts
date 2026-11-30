@@ -1,9 +1,9 @@
-import type { JWTPayload } from "./src/modules/auth/auth.type";
+import type { JwtPayload } from "jsonwebtoken";
 
 declare global {
   namespace Express {
     interface Request {
-      user?: JWTPayload
+      user: JwtPayload
     }
   }
 }

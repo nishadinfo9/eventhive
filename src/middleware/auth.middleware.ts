@@ -1,8 +1,9 @@
-import type { NextFunction, Request, Response } from "express";
+import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { AppError } from "../utils/appError";
 import { verifyToken } from "../utils/token";
+import type { JwtPayload } from "jsonwebtoken";
 
-export const vefiryJWT = (req: Request, res: Response, next: NextFunction) => {
+export const vefiryJWT: RequestHandler = (req, res, next) => {
   const header = req.headers.authorization;
   let token = null;
   if (header) {
@@ -12,6 +13,6 @@ export const vefiryJWT = (req: Request, res: Response, next: NextFunction) => {
   if (!token) throw new AppError(401, false, "invalid token");
 
   const decoded = verifyToken(token);
-  req.user = decoded;
+  req.user = decoded as JwtPayload;
   next();
 };

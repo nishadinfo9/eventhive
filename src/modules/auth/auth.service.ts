@@ -60,6 +60,8 @@ const login = async (payload: Omit<Auth, "name">) => {
     throw new AppError(401, false, "password not matched");
   }
 
+  console.log('user', user)
+
   const token = generateToken({ id: user.id, role: user.role });
 
   return {
