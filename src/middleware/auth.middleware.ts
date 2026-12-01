@@ -3,7 +3,7 @@ import { AppError } from "../utils/appError";
 import { verifyToken } from "../utils/token";
 import type { JwtPayload } from "jsonwebtoken";
 
-export const vefiryJWT: RequestHandler = (req, res, next) => {
+export const verifyJWT: RequestHandler = (req, res, next) => {
   const header = req.headers.authorization;
   let token = null;
   if (header) {

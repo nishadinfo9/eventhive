@@ -5,8 +5,6 @@ import { AppError } from "../../utils/appError";
 
 const createEvent: RequestHandler = async (req, res) => {
   try {
-    console.log({token: req.user.id});
-
     const result = await eventService.createEvent({
       ...req.body,
       organizer_id: req.user.id,
@@ -16,7 +14,7 @@ const createEvent: RequestHandler = async (req, res) => {
       new AppResponse(true, "event created successfully", result),
     );
   } catch (error) {
-    console.log(error)
+    console.log(error);
     if (error instanceof Error) {
       throw new AppError(500, false, error.message);
     }
