@@ -36,7 +36,7 @@ const singleEvent = async (eventId: number) => {
         events.title,
         events.description,
         events.category,
-        events.date,
+        events.event_date,
         events.location,
         events.total_seats,
         events.available_seats,
