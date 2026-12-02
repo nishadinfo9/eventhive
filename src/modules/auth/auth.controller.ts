@@ -8,20 +8,20 @@ const registerUser = async (req: Request, res: Response) => {
     const user = await authService.createUser(req.body);
     return res
       .status(201)
-      .json(new AppResponse(true, "User registered successfully", user));
+      .json(new AppResponse("User registered successfully", user));
   } catch (error) {
     if (error instanceof Error) {
-      throw new AppError(500, false, error.message);
+      throw new AppError(500, error.message);
     }
   }
 };
 const loginUser = async (req: Request, res: Response) => {
   try {
     const result = await authService.login(req.body);
-    return res.status(200).json(new AppResponse(true, 'Login successful', result));
+    return res.status(200).json(new AppResponse("Login successful", result));
   } catch (error) {
     if (error instanceof Error) {
-      throw new AppError(500, false, error.message);
+      throw new AppError(500, error.message);
     }
   }
 };

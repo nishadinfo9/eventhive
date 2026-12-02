@@ -22,7 +22,7 @@ const create = async (
     );
 
     if (eventResult.rowCount === 0) {
-      throw new AppError(400, false, "Insufficient seats available");
+      throw new AppError(400, "Insufficient seats available");
     }
 
     // 2. Calculate total price
@@ -130,7 +130,7 @@ const cancel = async (
     );
 
     if (bookingResult.rowCount === 0) {
-      throw new AppError(409, false, "Booking already cancelled");
+      throw new AppError(409, "Booking already cancelled");
     }
 
     // Restore available seats

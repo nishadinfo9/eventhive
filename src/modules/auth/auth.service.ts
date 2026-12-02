@@ -12,7 +12,7 @@ const createUser = async (payload: Auth) => {
   if (!result.success) {
     throw new AppError(
       400,
-      false,
+
       "Validation failed",
       formatValidationError(result.error),
     );
@@ -21,7 +21,7 @@ const createUser = async (payload: Auth) => {
   const user = await authRepository.findByEmail(result.data.email);
 
   if (user) {
-    throw new AppError(401, false, "email already registered");
+    throw new AppError(401, "email already registered");
   }
 
   const hashedPassword = await bcrypt.hash(payload.password, 10);
@@ -39,7 +39,7 @@ const login = async (payload: Omit<Auth, "name">) => {
   if (!result.success) {
     throw new AppError(
       401,
-      false,
+
       "invalid email or password",
       formatValidationError(result.error),
     );
@@ -48,7 +48,7 @@ const login = async (payload: Omit<Auth, "name">) => {
   const user = await authRepository.findByEmail(payload.email);
 
   if (!user) {
-    throw new AppError(401, false, "user does not exist");
+    throw new AppError(401, "user does not exist");
   }
 
   const isPasswordMatched = await bcrypt.compare(
@@ -57,10 +57,10 @@ const login = async (payload: Omit<Auth, "name">) => {
   );
 
   if (!isPasswordMatched) {
-    throw new AppError(401, false, "password not matched");
+    throw new AppError(401, "password not matched");
   }
 
-  console.log('user', user)
+  console.log("user", user);
 
   const token = generateToken({ id: user.id, role: user.role });
 
@@ -76,4 +76,3 @@ const login = async (payload: Omit<Auth, "name">) => {
 };
 
 export const authService = { createUser, login };
-

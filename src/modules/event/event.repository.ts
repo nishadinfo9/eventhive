@@ -1,5 +1,5 @@
 import pool from "../../config/db";
-import type { EventInput } from "./event.type";
+import type { EventInput, EventResponse } from "./event.type";
 
 const create = async (payload: EventInput) => {
   console.log(payload);
@@ -28,7 +28,7 @@ const findAll = async () => {
   return (await pool.query(`SELECT * FROM events `)).rows;
 };
 
-const singleEvent = async (eventId: number) => {
+const singleEvent = async (eventId: number): Promise<EventResponse> => {
   return (
     await pool.query(
       ` SELECT
@@ -98,10 +98,32 @@ const update = async (eventId: number, payload: EventInput) => {
   return result.rows[0];
 };
 
+const deleteEvent = async (eventId: number) => {
+  await pool.query(
+    `DELETE FROM events WHERE id = $1`,
+    [eventId],
+  );
+};
+
+const hasConfirmedBookings = async (eventId: number) => {
+  const result = await pool.query(
+    `SELECT id
+     FROM bookings
+     WHERE event_id = $1
+     AND status = 'confirmed'
+     LIMIT 1`,
+    [eventId],
+  );
+
+  return result.rows.length > 0;
+};
+
 export const eventRepository = {
   create,
   findAll,
   findUserById,
   singleEvent,
   update,
+  deleteEvent,
+  hasConfirmedBookings
 };

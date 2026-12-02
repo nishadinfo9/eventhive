@@ -1,7 +1,7 @@
 export class AppError extends Error {
+  public readonly success: boolean = false;
   constructor(
     public statusCode: number,
-    public success: boolean,
     message: string,
     public error?: unknown,
   ) {

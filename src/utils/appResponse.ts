@@ -1,6 +1,6 @@
 export class AppResponse {
+  public readonly success: boolean = true;
   constructor(
-    public success: boolean,
     public message: string,
     public data?: unknown,
   ) {}

@@ -10,13 +10,11 @@ const createEvent: RequestHandler = async (req, res) => {
       organizer_id: req.user.id,
     });
 
-    return res.json(
-      new AppResponse(true, "event created successfully", result),
-    );
+    return res.json(new AppResponse("event created successfully", result));
   } catch (error) {
     console.log(error);
     if (error instanceof Error) {
-      throw new AppError(500, false, error.message);
+      throw new AppError(500, error.message);
     }
   }
 };
@@ -25,12 +23,10 @@ const getAllEvents: RequestHandler = async (req, res) => {
   try {
     const result = await eventService.getAllEvents();
     console.log({ result });
-    return res.json(
-      new AppResponse(true, "Events retrieved successfully", result),
-    );
+    return res.json(new AppResponse("Events retrieved successfully", result));
   } catch (error) {
     if (error instanceof Error) {
-      throw new AppError(500, false, error.message);
+      throw new AppError(500, error.message);
     }
   }
 };
@@ -40,16 +36,14 @@ const getSingleEventById: RequestHandler = async (req, res) => {
     const eventId = Number(req.params.id);
 
     if (!eventId) {
-      throw new AppError(400, false, "invalid id");
+      throw new AppError(400, "invalid id");
     }
 
-    const result = await eventService.getSingleEventById(eventId);
-    return res.json(
-      new AppResponse(true, "Events retrieved successfully", result),
-    );
+    const result = await eventService.getSingleEventById(eventId, req.user.id);
+    return res.json(new AppResponse("Events retrieved successfully", result));
   } catch (error) {
     if (error instanceof Error) {
-      throw new AppError(500, false, error.message);
+      throw new AppError(500, error.message);
     }
   }
 };
@@ -59,16 +53,18 @@ const updateEvent: RequestHandler = async (req, res) => {
     const eventId = Number(req.params.id);
 
     if (!eventId) {
-      throw new AppError(400, false, "invalid id");
+      throw new AppError(400, "invalid id");
     }
 
-    const result = await eventService.updateEvent(eventId, req.body);
-    return res.json(
-      new AppResponse(true, "Event updated successfully", result),
+    const result = await eventService.updateEvent(
+      eventId,
+      req.user.id,
+      req.body,
     );
+    return res.json(new AppResponse("Event updated successfully", result));
   } catch (error) {
     if (error instanceof Error) {
-      throw new AppError(500, false, error.message);
+      throw new AppError(500, error.message);
     }
   }
 };
