@@ -10,7 +10,7 @@ export const verifyJWT: RequestHandler = (req, res, next) => {
     token = header?.split(" ")[1];
   }
 
-  if (!token) throw new AppError(401, false, "invalid token");
+  if (!token) throw new AppError(401, "invalid token");
 
   const decoded = verifyToken(token);
   req.user = decoded as JwtPayload;

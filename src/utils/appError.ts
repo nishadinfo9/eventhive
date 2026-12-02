@@ -1,11 +1,15 @@
 export class AppError extends Error {
-  public readonly success: boolean = false;
-  constructor(
-    public statusCode: number,
-    message: string,
-    public error?: unknown,
-  ) {
+  public readonly success: boolean;
+  public statusCode: number;
+  public error?: unknown;
+
+  constructor(statusCode: number, message: string, error?: unknown) {
     super(message);
+
+    this.success = false;
+    this.statusCode = statusCode;
+    this.error = error;
+
     this.name = "AppError";
     Error.captureStackTrace(this, this.constructor);
   }

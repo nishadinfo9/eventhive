@@ -22,7 +22,6 @@ const createEvent: RequestHandler = async (req, res) => {
 const getAllEvents: RequestHandler = async (req, res) => {
   try {
     const result = await eventService.getAllEvents();
-    console.log({ result });
     return res.json(new AppResponse("Events retrieved successfully", result));
   } catch (error) {
     if (error instanceof Error) {
