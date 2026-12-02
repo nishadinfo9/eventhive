@@ -6,7 +6,7 @@ const router = Router();
 
 router.route("/events").post(verifyJWT, eventController.createEvent);
 router.route("/events").get(eventController.getAllEvents);
-router.route("/events/:id").get(eventController.getSingleEventById);
-router.route("/events/:id").patch(eventController.updateEvent);
+router.route("/events/:id").get(verifyJWT, eventController.getSingleEventById);
+router.route("/events/:id").patch(verifyJWT, eventController.updateEvent);
 
 export default router;

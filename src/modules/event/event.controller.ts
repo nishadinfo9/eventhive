@@ -62,6 +62,7 @@ const updateEvent: RequestHandler = async (req, res) => {
     );
     return res.json(new AppResponse("Event updated successfully", result));
   } catch (error) {
+    console.log(error)
     if (error instanceof Error) {
       throw new AppError(500, error.message);
     }
